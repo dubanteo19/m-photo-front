@@ -1,0 +1,11 @@
+{
+  "name": "m-photo-front",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./build",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "photo.dbt19.site", "custom_domain": true }
+  ]
+}
