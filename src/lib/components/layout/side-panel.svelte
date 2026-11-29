@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
+	import { goto, invalidate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { authService } from '$lib/api/auth';
+	import { authService } from '$lib/api/auth-service';
 	import { Button } from '$lib/components/ui/button';
 	import { useUserStatsQuery } from '$lib/queries/use-user-stats';
 	import { useUser } from '$lib/stores/auth.svelte';
@@ -33,6 +33,7 @@
 	async function handleLogout() {
 		await authService.logout();
 		queryClient.clear();
+		await invalidate('app:user');
 		await goto(resolve('/login'));
 	}
 </script>

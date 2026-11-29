@@ -43,6 +43,9 @@
 		const handlePhotoProcessed = (payload: PhotoInfo) => {
 			photos = [payload, ...photos];
 			updateTaskStatus(payload.id, UploadStatus.COMPLETED);
+			setTimeout(() => {
+				uploadTasks = uploadTasks.filter((task) => task.id == payload.id);
+			}, 3000);
 		};
 		return userEventService.subscribe(UserEvent.PHOTO_PROCESSED, handlePhotoProcessed);
 	});

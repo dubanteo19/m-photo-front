@@ -8,7 +8,7 @@
 	let { data, children } = $props();
 
 	const sidebar = initSidebar();
-	setProtectedUser(data.user);
+	setProtectedUser(() => data.user);
 	onMount(() => {
 		userEventService.connect();
 		return () => {
