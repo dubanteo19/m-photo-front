@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { Button } from '$lib/components/ui/button';
 	import { resolve } from '$app/paths';
-	import { authService } from '$lib/api/auth';
+	import { authService } from '$lib/api/auth-service';
 	import * as Field from '$lib/components/ui/field/index.js';
 	import { Input } from '$lib/components/ui/input/index.js';
 	let username = $state('');
@@ -24,8 +24,7 @@
 				displayName: displayName
 			});
 
-			localStorage.setItem('m_user', username);
-			return goto(resolve('/photo'));
+			return goto(resolve('/login'));
 		} catch (err: any) {
 			errorMessage = err.message;
 		}
@@ -35,7 +34,7 @@
 <div class="flex-center h-screen">
 	<div class="w-full max-w-md p-8 rounded-xl shadow-2xl border">
 		<h2 class="text-2xl font-bold text-center mb-1">Create Account</h2>
-		<p class="text-sm text-center mb-6">Register to start chatting</p>
+		<p class="text-sm text-center mb-6">Register to start saving memories</p>
 
 		{#if errorMessage}
 			<div class="mb-4 p-3 bg-destructive text-white text-sm rounded-md text-center font-medium">

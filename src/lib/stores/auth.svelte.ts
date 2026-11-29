@@ -16,8 +16,8 @@ export class UserState {
 	}
 }
 
-export function setProtectedUser(user: UserInfo): UserState {
-	const userState = new UserState(user);
+export function setProtectedUser(getUser: () => UserInfo): UserState {
+	const userState = new UserState(getUser());
 	setContext(PROTECTED_USER_KEY, userState);
 	return userState;
 }

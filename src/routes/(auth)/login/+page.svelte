@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
+	import { goto, invalidate } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/stores';
-	import { authService } from '$lib/api/auth';
+	import { authService } from '$lib/api/auth-service';
 	import { Button } from '$lib/components/ui/button';
 	import * as Field from '$lib/components/ui/field/index.js';
 	import { Input } from '$lib/components/ui/input';
@@ -22,6 +22,7 @@
 		try {
 			await authService.login({ username, password });
 			const targetUrl = $page.url.searchParams.get('redirectTo') || '/photo';
+			await invalidate('app:user');
 			await goto(targetUrl, { invalidateAll: true, replaceState: true });
 		} catch (err: any) {
 			errorMessage = err.message;
@@ -32,7 +33,7 @@
 <div class="flex-center h-screen">
 	<div class="w-full max-w-md p-8 rounded-xl shadow-2xl border">
 		<h2 class="text-2xl font-bold text-center mb-1">Welcome Back</h2>
-		<p class="text-sm text-slate-400 text-center mb-6">Sign in to join rooms</p>
+		<p class="text-sm text-slate-400 text-center mb-6">Sign in to store your memories</p>
 
 		{#if errorMessage}
 			<div class="mb-4 p-3 bg-destructive text-sm rounded-md text-center font-medium">
